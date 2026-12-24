@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DropDeals — Най-добрите оферти</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#090909;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#b6ff36}
+nav a{color:#aaa;text-decoration:none;margin-left:24px;font-size:14px}
+nav a:hover{color:#b6ff36}
+.hero{text-align:center;padding:85px 20px 65px;background:radial-gradient(ellipse at center,#1d2914 0%,#090909 65%)}
+.tag{color:#b6ff36;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,68px);margin:22px 0 15px;letter-spacing:-3px}
+h1 span{color:#b6ff36}
+.hero p{color:#999;font-size:16px;line-height:1.6}
+.search{margin:30px auto 0;max-width:480px}
+.search input{width:100%;padding:16px 20px;background:#171717;border:1px solid #333;border-radius:10px;color:white;font-size:15px;outline:none}
+main{max-width:1150px;margin:auto;padding:45px 22px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.section-title h2{font-size:25px}
+.section-title span{color:#b6ff36;font-size:13px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:45px}
+.categories button{background:#171717;color:#bbb;border:1px solid #292929;padding:11px 17px;border-radius:30px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#b6ff36;color:#090909;border-color:#b6ff36}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#141414;border:1px solid #262626;border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#b6ff36}
+.product-img{height:190px;background:#202020;display:flex;align-items:center;justify-content:center;font-size:65px}
+.info{padding:18px}
+.category{font-size:11px;color:#b6ff36;text-transform:uppercase;letter-spacing:1px}
+.info h3{font-size:17px;margin:12px 0}
+.price{font-size:21px;font-weight:bold}
+.old{font-size:13px;color:#777;text-decoration:line-through;margin-left:8px}
+.discount{display:inline-block;background:#b6ff36;color:#090909;padding:5px 8px;border-radius:5px;font-size:11px;font-weight:bold;margin:13px 0}
+.deal{display:block;text-align:center;background:#b6ff36;color:#090909;text-decoration:none;padding:13px;border-radius:8px;font-weight:bold;margin-top:12px}
+.deal:hover{background:white}
+.note{color:#777;font-size:12px;line-height:1.6;margin-top:30px}
+footer{border-top:1px solid #252525;padding:30px 20px;text-align:center;color:#777;font-size:13px}
+footer strong{color:#b6ff36}
+@media(max-width:600px){header{padding:0 18px}nav a{margin-left:10px;font-size:12px}.hero{padding:65px 15px}main{padding:30px 15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DROP<span>DEALS</span></div>
+<nav>
+<a href="#offers">Оферти</a>
+<a href="#categories">Категории</a>
+<a href="#about">За нас</a>
+</nav>
+</header>
+<section class="hero">
+<div class="tag">THE BEST DEALS. ONE PLACE.</div>
+<h1>Открий. Спести. <span>Повтори.</span></h1>
+<p>Най-добрите оферти от интернет магазините,<br>събрани на едно място.</p>
+<div class="search"><input id="search" placeholder="Търси продукти..." oninput="filterProducts()"></div>
+</section>
+<main>
+<section id="categories">
+<div class="section-title"><h2>Категории</h2><span>ИЗБЕРИ СВОЯТА</span></div>
+<div class="categories">
+<button class="active" onclick="filterCategory('all',this)">Всички</button>
+<button onclick="filterCategory('Мода',this)">Мода</button>
+<button onclick="filterCategory('Технологии',this)">Технологии</button>
+<button onclick="filterCategory('Гейминг',this)">Гейминг</button>
+<button onclick="filterCategory('Дом',this)">Дом</button>
+<button onclick="filterCategory('Красота',this)">Красота</button>
+</div>
+</section>
+<section id="offers">
+<div class="section-title"><h2>Популярни оферти</h2><span>DROPDEALS PICKS</span></div>
+<div class="grid" id="products">
+<div class="card" data-category="Мода">
+<div class="product-img">👟</div>
+<div class="info"><div class="category">Мода</div><h3>Маратонки – примерна оферта</h3><div class="price">79.99 € <span class="old">119.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
+</div>
+<div class="card" data-category="Технологии">
+<div class="product-img">🎧</div>
+<div class="info"><div class="category">Технологии</div><h3>Безжични слушалки – примерна оферта</h3><div class="price">39.99 € <span class="old">59.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
+</div>
+<div class="card" data-category="Гейминг">
+<div class="product-img">🎮</div>
+<div class="info"><div class="category">Гейминг</div><h3>Гейминг контролер – примерна оферта</h3><div class="price">49.99 € <span class="old">69.99 €</span></div><div class="discount">-29%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
+</div>
+<div class="card" data-category="Дом">
+<div class="product-img">⌚</div>
+<div class="info"><div class="category">Дом</div><h3>Смарт часовник – примерна оферта</h3><div class="price">59.99 € <span class="old">89.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
+</div>
+</div>
+<p class="note">Забележка: Показаните продукти и цени са примерни демонстрационни данни, а не потвърдени реални оферти. Връзките ще бъдат добавени след намиране на реални оферти и партньорски линкове.</p>
+</section>
+<section id="about" style="padding:55px 0 15px">
+<div class="section-title"><h2>Как работи DropDeals?</h2></div>
+<p style="color:#999;line-height:1.8;max-width:650px">Събираме интересни предложения от различни онлайн магазини, за да откриваш по-лесно добри цени. Избираш продукт, натискаш „Виж офертата“ и продължаваш към магазина.</p>
+</section>
+</main>
+<footer><strong>DROPDEALS</strong> © 2026 · Открий най-добрите оферти.</footer>
+<script>
+let category='all';
+function filterProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=(category==='all'||c.dataset.category===category)&&c.innerText.toLowerCase().includes(q)?'':'none';
+ });
+}
+function filterCategory(cat,btn){
+ category=cat;
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ filterProducts();
+}
+</script>
+</body>
+</html>
