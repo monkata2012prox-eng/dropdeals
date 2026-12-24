@@ -4,116 +4,843 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DropDeals — Най-добрите оферти</title>
+<meta name="description" content="DropDeals – откривай интересни оферти, намаления и добри цени на едно място.">
+<meta name="theme-color" content="#090b09">
+<title>DropDeals | Открий повече. Плати по-малко.</title>
+
 <style>
+:root{
+ --bg:#090b09;
+ --surface:#111511;
+ --surface2:#181e18;
+ --border:#252d25;
+ --green:#b7ff3c;
+ --text:#f4f6f1;
+ --muted:#929b90;
+ --radius:16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090909;color:white;font-family:Arial,sans-serif}
-header{height:75px;border-bottom:1px solid #252525;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#090909;z-index:5}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#b6ff36}
-nav a{color:#aaa;text-decoration:none;margin-left:24px;font-size:14px}
-nav a:hover{color:#b6ff36}
-.hero{text-align:center;padding:85px 20px 65px;background:radial-gradient(ellipse at center,#1d2914 0%,#090909 65%)}
-.tag{color:#b6ff36;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(38px,7vw,68px);margin:22px 0 15px;letter-spacing:-3px}
-h1 span{color:#b6ff36}
-.hero p{color:#999;font-size:16px;line-height:1.6}
-.search{margin:30px auto 0;max-width:480px}
-.search input{width:100%;padding:16px 20px;background:#171717;border:1px solid #333;border-radius:10px;color:white;font-size:15px;outline:none}
-main{max-width:1150px;margin:auto;padding:45px 22px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.section-title h2{font-size:25px}
-.section-title span{color:#b6ff36;font-size:13px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:45px}
-.categories button{background:#171717;color:#bbb;border:1px solid #292929;padding:11px 17px;border-radius:30px;cursor:pointer}
-.categories button.active,.categories button:hover{background:#b6ff36;color:#090909;border-color:#b6ff36}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#141414;border:1px solid #262626;border-radius:14px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#b6ff36}
-.product-img{height:190px;background:#202020;display:flex;align-items:center;justify-content:center;font-size:65px}
-.info{padding:18px}
-.category{font-size:11px;color:#b6ff36;text-transform:uppercase;letter-spacing:1px}
-.info h3{font-size:17px;margin:12px 0}
-.price{font-size:21px;font-weight:bold}
-.old{font-size:13px;color:#777;text-decoration:line-through;margin-left:8px}
-.discount{display:inline-block;background:#b6ff36;color:#090909;padding:5px 8px;border-radius:5px;font-size:11px;font-weight:bold;margin:13px 0}
-.deal{display:block;text-align:center;background:#b6ff36;color:#090909;text-decoration:none;padding:13px;border-radius:8px;font-weight:bold;margin-top:12px}
-.deal:hover{background:white}
-.note{color:#777;font-size:12px;line-height:1.6;margin-top:30px}
-footer{border-top:1px solid #252525;padding:30px 20px;text-align:center;color:#777;font-size:13px}
-footer strong{color:#b6ff36}
-@media(max-width:600px){header{padding:0 18px}nav a{margin-left:10px;font-size:12px}.hero{padding:65px 15px}main{padding:30px 15px}}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.5;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:auto}
+
+/* HEADER */
+header{
+ position:sticky;top:0;z-index:20;
+ background:rgba(9,11,9,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:76px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:27px;font-weight:950;letter-spacing:-1.5px}
+.logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:#c1c9bf}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn,.menu-btn{
+ background:var(--surface2);
+ border:1px solid var(--border);
+ color:white;padding:10px 13px;border-radius:9px;
+}
+.menu-btn{display:none}
+
+/* HERO */
+.hero{
+ padding:90px 0 70px;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(130,190,48,.15),transparent 58%);
+}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:8px;
+ border:1px solid #35442a;background:#141d10;
+ color:var(--green);padding:8px 13px;
+ border-radius:30px;font-size:11px;
+ font-weight:bold;letter-spacing:1.5px;
+}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+.hero h1{
+ font-size:clamp(39px,7vw,72px);
+ line-height:1.08;letter-spacing:-3px;
+ margin:25px auto 18px;max-width:850px;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+ color:var(--muted);font-size:17px;
+ max-width:590px;margin:auto;
+}
+.search-box{
+ display:flex;align-items:center;gap:12px;
+ max-width:620px;margin:32px auto 0;
+ padding:8px 9px 8px 17px;
+ background:#171d17;border:1px solid #354034;
+ border-radius:13px;
+}
+.search-box input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;font-size:15px;
+}
+.search-box button{
+ border:0;background:var(--green);color:#10150c;
+ padding:13px 20px;border-radius:9px;
+ font-weight:bold;
+}
+.hero-stats{
+ display:flex;justify-content:center;gap:35px;
+ flex-wrap:wrap;margin-top:35px;
+}
+.stat{font-size:12px;color:var(--muted)}
+.stat strong{color:white;font-size:16px;display:block}
+
+/* NOTICE */
+.demo-notice{
+ margin:25px auto 0;padding:13px 16px;
+ border:1px solid #55451e;background:#211d10;
+ border-radius:10px;color:#e8d59c;
+ font-size:12px;text-align:left;
+}
+
+/* MAIN */
+main{padding:45px 0 80px}
+.section-heading{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:15px;margin-bottom:23px;
+}
+.section-heading h2{font-size:27px;letter-spacing:-.7px}
+.section-heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.section-label{
+ color:var(--green);font-size:10px;
+ letter-spacing:2px;font-weight:bold;
+ margin-bottom:7px;
+}
+
+/* CATEGORIES */
+.categories{
+ display:flex;gap:10px;overflow-x:auto;
+ padding-bottom:12px;margin-bottom:38px;
+ scrollbar-width:thin;
+}
+.category-btn{
+ flex:0 0 auto;background:var(--surface);
+ color:#b6beb3;border:1px solid var(--border);
+ border-radius:30px;padding:11px 17px;
+ font-size:13px;transition:.2s;
+}
+.category-btn:hover,.category-btn.active{
+ background:var(--green);color:#11170c;
+ border-color:var(--green);font-weight:bold;
+}
+
+/* FILTERS */
+.filter-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ margin-bottom:20px;
+}
+.results-count{font-size:13px;color:var(--muted)}
+.sort-select{
+ background:var(--surface);border:1px solid var(--border);
+ color:white;border-radius:9px;padding:11px 13px;
+ outline:none;
+}
+
+/* PRODUCTS */
+.product-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;
+}
+.product-card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:var(--radius);
+ overflow:hidden;
+ transition:transform .22s,border-color .22s;
+ min-width:0;
+}
+.product-card:hover{
+ transform:translateY(-5px);
+ border-color:#607c3e;
+}
+.product-image{
+ height:220px;position:relative;
+ background:#1b211b;overflow:hidden;
+}
+.product-image img{
+ width:100%;height:100%;
+ object-fit:cover;display:block;
+ transition:transform .4s;
+}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.discount-badge{
+ position:absolute;top:13px;left:13px;
+ background:var(--green);color:#10150c;
+ padding:7px 10px;border-radius:7px;
+ font-weight:900;font-size:12px;
+}
+.demo-badge{
+ position:absolute;bottom:12px;left:12px;
+ background:#171717e8;color:white;
+ padding:6px 9px;border-radius:6px;
+ font-size:10px;font-weight:bold;
+}
+.favorite{
+ position:absolute;top:12px;right:12px;
+ width:38px;height:38px;border-radius:50%;
+ border:1px solid #ffffff40;
+ background:#111a;color:white;font-size:19px;
+}
+.favorite.active{color:#ff7373}
+.product-info{padding:17px}
+.product-category{
+ color:var(--green);font-size:10px;
+ font-weight:bold;letter-spacing:1.3px;
+ text-transform:uppercase;
+}
+.product-title{
+ font-size:17px;margin:9px 0 12px;
+ min-height:48px;
+}
+.price-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.current-price{font-size:23px;font-weight:900}
+.old-price{font-size:13px;color:#777;text-decoration:line-through}
+.price-note{font-size:11px;color:var(--muted);margin-top:4px}
+.product-description{
+ color:var(--muted);font-size:12px;
+ margin:12px 0;min-height:36px;
+}
+.product-bottom{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ margin-top:15px;
+}
+.details-btn{
+ border:1px solid #405034;background:transparent;
+ color:var(--green);border-radius:8px;
+ padding:11px 13px;font-size:12px;font-weight:bold;
+}
+.details-btn:hover{background:#1d2b14}
+.deal-btn{
+ background:var(--green);color:#11170c;
+ border:0;border-radius:8px;
+ padding:11px 13px;font-size:12px;font-weight:900;
+}
+.empty-state{
+ grid-column:1/-1;text-align:center;
+ padding:60px 20px;background:var(--surface);
+ border:1px solid var(--border);border-radius:var(--radius);
+ color:var(--muted);
+}
+
+/* HOW IT WORKS */
+.info-section{
+ margin-top:85px;padding:55px 0;
+ border-top:1px solid var(--border);
+}
+.steps{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+ margin-top:28px;
+}
+.step{
+ padding:25px;background:var(--surface);
+ border:1px solid var(--border);border-radius:14px;
+}
+.step-number{
+ width:37px;height:37px;
+ display:grid;place-items:center;
+ background:#26341c;color:var(--green);
+ border-radius:10px;font-weight:900;
+}
+.step h3{margin:17px 0 8px;font-size:17px}
+.step p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ABOUT */
+.about-box{
+ background:linear-gradient(120deg,#172014,#111511);
+ border:1px solid #34442c;
+ border-radius:18px;padding:35px;
+ display:grid;grid-template-columns:1.3fr 1fr;
+ gap:30px;align-items:center;
+}
+.about-box h2{font-size:29px;margin-bottom:12px}
+.about-box p{font-size:14px;color:var(--muted);line-height:1.8}
+.about-points{display:grid;gap:12px}
+.about-point{font-size:13px;color:#d4dbd0}
+.about-point span{color:var(--green);margin-right:8px}
+
+/* FOOTER */
+footer{
+ border-top:1px solid var(--border);
+ padding:40px 0 25px;background:#070907;
+}
+.footer-top{
+ display:flex;justify-content:space-between;
+ gap:30px;flex-wrap:wrap;
+}
+.footer-brand p{
+ color:var(--muted);font-size:13px;
+ max-width:300px;margin-top:12px;
+}
+.footer-links{display:flex;gap:45px;flex-wrap:wrap}
+.footer-links h4{font-size:13px;margin-bottom:13px}
+.footer-links a{
+ display:block;color:var(--muted);
+ font-size:12px;margin:9px 0;
+}
+.footer-links a:hover{color:var(--green)}
+.footer-bottom{
+ border-top:1px solid var(--border);
+ margin-top:35px;padding-top:20px;
+ color:#747d72;font-size:11px;
+ display:flex;justify-content:space-between;gap:15px;
+ flex-wrap:wrap;
+}
+
+/* MODAL */
+.modal{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#000c;padding:20px;
+ align-items:center;justify-content:center;
+}
+.modal.show{display:flex}
+.modal-content{
+ width:min(520px,100%);max-height:85vh;
+ overflow:auto;background:#151b15;
+ border:1px solid #384435;border-radius:18px;
+ padding:25px;position:relative;
+}
+.modal-close{
+ position:absolute;right:16px;top:14px;
+ background:#252d25;color:white;
+ border:0;border-radius:8px;padding:8px 11px;
+}
+.modal-content h2{font-size:23px;margin:10px 35px 12px 0}
+.modal-content p{color:var(--muted);font-size:14px;line-height:1.7}
+.modal-price{color:var(--green);font-size:25px;font-weight:bold;margin:15px 0}
+.modal-warning{
+ margin-top:20px;padding:13px;
+ background:#252113;border:1px solid #514522;
+ border-radius:9px;color:#e8d59c;font-size:12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about-box{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .nav{min-height:65px}
+ .nav-links{
+  display:none;position:absolute;top:65px;left:0;right:0;
+  background:#101510;padding:20px;
+  flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .hero{padding:65px 0 50px}
+ .hero h1{letter-spacing:-2px}
+ .hero p{font-size:14px}
+ .hero-stats{gap:20px}
+ .product-grid{grid-template-columns:1fr}
+ .product-image{height:240px}
+ .steps{grid-template-columns:1fr}
+ .section-heading h2{font-size:23px}
+ .about-box{padding:23px}
+ .footer-links{gap:25px}
+ .search-box button{padding:12px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">DROP<span>DEALS</span></div>
-<nav>
-<a href="#offers">Оферти</a>
-<a href="#categories">Категории</a>
-<a href="#about">За нас</a>
-</nav>
+ <div class="container nav">
+  <a href="#" class="logo">DROP<span>DEALS</span></a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#offers" data-i18n="navOffers">Оферти</a>
+   <a href="#categories" data-i18n="navCategories">Категории</a>
+   <a href="#how" data-i18n="navHow">Как работи</a>
+   <a href="#about" data-i18n="navAbout">За нас</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="lang-btn" id="languageBtn">EN</button>
+   <button class="menu-btn" id="menuBtn" aria-label="Отвори меню">☰</button>
+  </div>
+ </div>
 </header>
+
 <section class="hero">
-<div class="tag">THE BEST DEALS. ONE PLACE.</div>
-<h1>Открий. Спести. <span>Повтори.</span></h1>
-<p>Най-добрите оферти от интернет магазините,<br>събрани на едно място.</p>
-<div class="search"><input id="search" placeholder="Търси продукти..." oninput="filterProducts()"></div>
+ <div class="container">
+  <div class="eyebrow">
+   <span class="dot"></span>
+   <span data-i18n="eyebrow">ПО-ДОБРИТЕ ОФЕРТИ СА ТУК</span>
+  </div>
+
+  <h1 data-i18n="heroTitle">
+   Открий повече.<br><span>Плати по-малко.</span>
+  </h1>
+
+  <p data-i18n="heroText">
+   Откривай интересни продукти, сравнявай цени
+   и намирай добри предложения от различни магазини.
+  </p>
+
+  <div class="search-box">
+   <input id="searchInput" type="search"
+    placeholder="Търси продукт, марка или категория..."
+    aria-label="Търсене на продукти">
+   <button id="searchBtn" data-i18n="searchBtn">Търси</button>
+  </div>
+
+  <div class="hero-stats">
+   <div class="stat"><strong>01</strong><span data-i18n="stat1">Намери продукт</span></div>
+   <div class="stat"><strong>02</strong><span data-i18n="stat2">Разгледай офертата</span></div>
+   <div class="stat"><strong>03</strong><span data-i18n="stat3">Спести пари</span></div>
+  </div>
+ </div>
 </section>
-<main>
-<section id="categories">
-<div class="section-title"><h2>Категории</h2><span>ИЗБЕРИ СВОЯТА</span></div>
-<div class="categories">
-<button class="active" onclick="filterCategory('all',this)">Всички</button>
-<button onclick="filterCategory('Мода',this)">Мода</button>
-<button onclick="filterCategory('Технологии',this)">Технологии</button>
-<button onclick="filterCategory('Гейминг',this)">Гейминг</button>
-<button onclick="filterCategory('Дом',this)">Дом</button>
-<button onclick="filterCategory('Красота',this)">Красота</button>
-</div>
-</section>
-<section id="offers">
-<div class="section-title"><h2>Популярни оферти</h2><span>DROPDEALS PICKS</span></div>
-<div class="grid" id="products">
-<div class="card" data-category="Мода">
-<div class="product-img">👟</div>
-<div class="info"><div class="category">Мода</div><h3>Маратонки – примерна оферта</h3><div class="price">79.99 € <span class="old">119.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
-</div>
-<div class="card" data-category="Технологии">
-<div class="product-img">🎧</div>
-<div class="info"><div class="category">Технологии</div><h3>Безжични слушалки – примерна оферта</h3><div class="price">39.99 € <span class="old">59.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
-</div>
-<div class="card" data-category="Гейминг">
-<div class="product-img">🎮</div>
-<div class="info"><div class="category">Гейминг</div><h3>Гейминг контролер – примерна оферта</h3><div class="price">49.99 € <span class="old">69.99 €</span></div><div class="discount">-29%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
-</div>
-<div class="card" data-category="Дом">
-<div class="product-img">⌚</div>
-<div class="info"><div class="category">Дом</div><h3>Смарт часовник – примерна оферта</h3><div class="price">59.99 € <span class="old">89.99 €</span></div><div class="discount">-33%</div><a class="deal" href="#" target="_blank">Виж офертата ↗</a></div>
-</div>
-</div>
-<p class="note">Забележка: Показаните продукти и цени са примерни демонстрационни данни, а не потвърдени реални оферти. Връзките ще бъдат добавени след намиране на реални оферти и партньорски линкове.</p>
-</section>
-<section id="about" style="padding:55px 0 15px">
-<div class="section-title"><h2>Как работи DropDeals?</h2></div>
-<p style="color:#999;line-height:1.8;max-width:650px">Събираме интересни предложения от различни онлайн магазини, за да откриваш по-лесно добри цени. Избираш продукт, натискаш „Виж офертата“ и продължаваш към магазина.</p>
-</section>
+
+<main class="container">
+
+ <div class="demo-notice" data-i18n="demoNotice">
+  ⚠️ В момента сайтът е в демонстрационен режим.
+  Показаните продукти, цени и намаления са примерни,
+  а не проверени актуални оферти.
+ </div>
+
+ <section id="categories" style="padding-top:55px">
+  <div class="section-heading">
+   <div>
+    <div class="section-label" data-i18n="categoryLabel">РАЗГЛЕДАЙ</div>
+    <h2 data-i18n="categoryTitle">Избери категория</h2>
+    <p data-i18n="categoryText">Намери точно това, което търсиш.</p>
+   </div>
+  </div>
+
+  <div class="categories" id="categoryButtons">
+   <button class="category-btn active" data-category="all">✦ <span data-i18n="all">Всички</span></button>
+   <button class="category-btn" data-category="fashion">👟 <span data-i18n="fashion">Мода</span></button>
+   <button class="category-btn" data-category="tech">💻 <span data-i18n="tech">Технологии</span></button>
+   <button class="category-btn" data-category="gaming">🎮 <span data-i18n="gaming">Гейминг</span></button>
+   <button class="category-btn" data-category="beauty">✨ <span data-i18n="beauty">Красота</span></button>
+   <button class="category-btn" data-category="home">🏠 <span data-i18n="home">Дом</span></button>
+   <button class="category-btn" data-category="sports">⚽ <span data-i18n="sports">Спорт</span></button>
+  </div>
+ </section>
+
+ <section id="offers">
+  <div class="section-heading">
+   <div>
+    <div class="section-label" data-i18n="offersLabel">DROPDEALS SELECTION</div>
+    <h2 data-i18n="offersTitle">Разгледай продуктите</h2>
+    <p data-i18n="offersText">Подбрани предложения на едно място.</p>
+   </div>
+  </div>
+
+  <div class="filter-row">
+   <div class="results-count" id="resultsCount">Показани са 6 продукта</div>
+   <select class="sort-select" id="sortSelect" aria-label="Сортиране">
+    <option value="featured" data-i18n="sortFeatured">Подбрани</option>
+    <option value="discount" data-i18n="sortDiscount">Най-голямо намаление</option>
+    <option value="priceLow" data-i18n="sortLow">Цена: ниска към висока</option>
+    <option value="priceHigh" data-i18n="sortHigh">Цена: висока към ниска</option>
+   </select>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+ </section>
+
+ <section class="info-section" id="how">
+  <div class="section-label" data-i18n="howLabel">ЛЕСНО Е</div>
+  <div class="section-heading">
+   <div>
+    <h2 data-i18n="howTitle">Как работи DropDeals?</h2>
+    <p data-i18n="howText">Само три лесни стъпки.</p>
+   </div>
+  </div>
+
+  <div class="steps">
+   <div class="step">
+    <div class="step-number">01</div>
+    <h3 data-i18n="step1Title">Намери продукта</h3>
+    <p data-i18n="step1Text">Използвай търсачката или разгледай категориите, за да откриеш интересен продукт.</p>
+   </div>
+   <div class="step">
+    <div class="step-number">02</div>
+    <h3 data-i18n="step2Title">Разгледай информацията</h3>
+    <p data-i18n="step2Text">Виж описанието, цената и информацията за предложението.</p>
+   </div>
+   <div class="step">
+    <div class="step-number">03</div>
+    <h3 data-i18n="step3Title">Посети магазина</h3>
+    <p data-i18n="step3Text">Когато има активна оферта, премини към магазина и провери условията за покупка.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="info-section" id="about">
+  <div class="about-box">
+   <div>
+    <div class="section-label">ABOUT DROPDEALS</div>
+    <h2 data-i18n="aboutTitle">По-лесно откриване на добри предложения.</h2>
+    <p data-i18n="aboutText">
+     DropDeals е платформа за откриване на интересни продукти
+     и оферти от различни онлайн магазини. Нашата цел е да
+     улесним търсенето и да помогнем на хората да сравняват
+     предложенията по-лесно.
+    </p>
+   </div>
+   <div class="about-points">
+    <div class="about-point"><span>✓</span><span data-i18n="point1">Удобно търсене</span></div>
+    <div class="about-point"><span>✓</span><span data-i18n="point2">Различни категории</span></div>
+    <div class="about-point"><span>✓</span><span data-i18n="point3">Лесно разглеждане</span></div>
+    <div class="about-point"><span>✓</span><span data-i18n="point4">Достъп от телефон и компютър</span></div>
+   </div>
+  </div>
+ </section>
+
 </main>
-<footer><strong>DROPDEALS</strong> © 2026 · Открий най-добрите оферти.</footer>
+
+<footer>
+ <div class="container">
+  <div class="footer-top">
+   <div class="footer-brand">
+    <a href="#" class="logo">DROP<span>DEALS</span></a>
+    <p data-i18n="footerText">Откривай интересни предложения и пазарувай по-информирано.</p>
+   </div>
+
+   <div class="footer-links">
+    <div>
+     <h4 data-i18n="footerExplore">Разгледай</h4>
+     <a href="#offers" data-i18n="navOffers">Оферти</a>
+     <a href="#categories" data-i18n="navCategories">Категории</a>
+     <a href="#how" data-i18n="navHow">Как работи</a>
+    </div>
+    <div>
+     <h4 data-i18n="footerInfo">Информация</h4>
+     <a href="#about" data-i18n="navAbout">За нас</a>
+     <a href="#affiliate" data-i18n="affiliateLink">Партньорски връзки</a>
+    </div>
+   </div>
+  </div>
+
+  <div class="footer-bottom">
+   <span>© 2026 DROPDEALS. All rights reserved.</span>
+   <span data-i18n="footerDisclaimer">Независима платформа за откриване на оферти.</span>
+  </div>
+
+  <div id="affiliate" style="color:#727c70;font-size:11px;margin-top:18px" data-i18n="affiliateText">
+   Някои бъдещи линкове може да бъдат партньорски.
+   При покупка през такъв линк е възможно да получим комисиона,
+   без това да увеличава цената за клиента.
+  </div>
+ </div>
+</footer>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-content">
+  <button class="modal-close" id="modalClose" aria-label="Затвори">✕</button>
+  <div class="section-label" id="modalCategory"></div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalDescription"></p>
+  <div class="modal-price" id="modalPrice"></div>
+  <p id="modalOldPrice"></p>
+  <div class="modal-warning" id="modalWarning">
+   Това е демонстрационен продукт. Все още няма активна партньорска оферта.
+  </div>
+ </div>
+</div>
+
 <script>
-let category='all';
-function filterProducts(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(c=>{
- c.style.display=(category==='all'||c.dataset.category===category)&&c.innerText.toLowerCase().includes(q)?'':'none';
+const products = [
+ {
+  id:1,category:"fashion",name:"Спортни маратонки",
+  nameEN:"Sport Sneakers",
+  description:"Удобни ежедневни маратонки с модерен дизайн.",
+  descriptionEN:"Comfortable everyday sneakers with a modern design.",
+  price:79.99,oldPrice:119.99,discount:33,
+  image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800",
+ },
+ {
+  id:2,category:"tech",name:"Безжични слушалки",
+  nameEN:"Wireless Headphones",
+  description:"Безжични слушалки за музика и ежедневна употреба.",
+  descriptionEN:"Wireless headphones for music and everyday use.",
+  price:59.99,oldPrice:89.99,discount:33,
+  image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+ },
+ {
+  id:3,category:"gaming",name:"Гейминг оборудване",
+  nameEN:"Gaming Equipment",
+  description:"Аксесоари за по-добро гейминг изживяване.",
+  descriptionEN:"Accessories for a better gaming experience.",
+  price:49.99,oldPrice:69.99,discount:29,
+  image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=800",
+ },
+ {
+  id:4,category:"beauty",name:"Парфюм",
+  nameEN:"Perfume",
+  description:"Елегантен аромат за всеки ден.",
+  descriptionEN:"An elegant fragrance for everyday use.",
+  price:39.99,oldPrice:59.99,discount:33,
+  image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=800",
+ },
+ {
+  id:5,category:"home",name:"Смарт часовник",
+  nameEN:"Smart Watch",
+  description:"Практичен аксесоар за ежедневието и спорта.",
+  descriptionEN:"A practical accessory for everyday life and sports.",
+  price:69.99,oldPrice:99.99,discount:30,
+  image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800",
+ },
+ {
+  id:6,category:"sports",name:"Спортна камера",
+  nameEN:"Sports Camera",
+  description:"Компактна камера за приключения и пътувания.",
+  descriptionEN:"A compact camera for adventures and travel.",
+  price:89.99,oldPrice:129.99,discount:31,
+  image:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800",
+ }
+];
+
+const translations = {
+ bg:{
+  navOffers:"Оферти",navCategories:"Категории",navHow:"Как работи",navAbout:"За нас",
+  eyebrow:"ПО-ДОБРИТЕ ОФЕРТИ СА ТУК",
+  heroTitle:'Открий повече.<br><span>Плати по-малко.</span>',
+  heroText:"Откривай интересни продукти, сравнявай цени и намирай добри предложения от различни магазини.",
+  searchBtn:"Търси",searchPlaceholder:"Търси продукт, марка или категория...",
+  stat1:"Намери продукт",stat2:"Разгледай офертата",stat3:"Спести пари",
+  demoNotice:"⚠️ В момента сайтът е в демонстрационен режим. Показаните продукти, цени и намаления са примерни, а не проверени актуални оферти.",
+  categoryLabel:"РАЗГЛЕДАЙ",categoryTitle:"Избери категория",categoryText:"Намери точно това, което търсиш.",
+  all:"Всички",fashion:"Мода",tech:"Технологии",gaming:"Гейминг",beauty:"Красота",home:"Дом",sports:"Спорт",
+  offersLabel:"DROPDEALS SELECTION",offersTitle:"Разгледай продуктите",offersText:"Подбрани предложения на едно място.",
+  sortFeatured:"Подбрани",sortDiscount:"Най-голямо намаление",sortLow:"Цена: ниска към висока",sortHigh:"Цена: висока към ниска",
+  results:"Показани са",products:"продукта",demo:"ДЕМО",priceNote:"Примерна цена",
+  details:"Детайли",view:"Виж офертата",noResults:"Няма намерени продукти. Опитай с друга дума или категория.",
+  howLabel:"ЛЕСНО Е",howTitle:"Как работи DropDeals?",howText:"Само три лесни стъпки.",
+  step1Title:"Намери продукта",step1Text:"Използвай търсачката или разгледай категориите, за да откриеш интересен продукт.",
+  step2Title:"Разгледай информацията",step2Text:"Виж описанието, цената и информацията за предложението.",
+  step3Title:"Посети магазина",step3Text:"Когато има активна оферта, премини към магазина и провери условията за покупка.",
+  aboutTitle:"По-лесно откриване на добри предложения.",
+  aboutText:"DropDeals е платформа за откриване на интересни продукти и оферти от различни онлайн магазини. Нашата цел е да улесним търсенето и да помогнем на хората да сравняват предложенията по-лесно.",
+  point1:"Удобно търсене",point2:"Различни категории",point3:"Лесно разглеждане",point4:"Достъп от телефон и компютър",
+  footerText:"Откривай интересни предложения и пазарувай по-информирано.",
+  footerExplore:"Разгледай",footerInfo:"Информация",affiliateLink:"Партньорски връзки",
+  footerDisclaimer:"Независима платформа за откриване на оферти.",
+  affiliateText:"Някои бъдещи линкове може да бъдат партньорски. При покупка през такъв линк е възможно да получим комисиона, без това да увеличава цената за клиента.",
+  modalWarning:"Това е демонстрационен продукт. Все още няма активна партньорска оферта.",
+  categoryNames:{fashion:"Мода",tech:"Технологии",gaming:"Гейминг",beauty:"Красота",home:"Дом",sports:"Спорт"}
+ },
+ en:{
+  navOffers:"Deals",navCategories:"Categories",navHow:"How it works",navAbout:"About",
+  eyebrow:"BETTER DEALS ARE HERE",
+  heroTitle:'Discover more.<br><span>Pay less.</span>',
+  heroText:"Discover interesting products, compare prices and find great offers from different stores.",
+  searchBtn:"Search",searchPlaceholder:"Search products, brands or categories...",
+  stat1:"Find a product",stat2:"Explore the deal",stat3:"Save money",
+  demoNotice:"⚠️ This website is currently in demo mode. Products, prices and discounts shown are examples, not verified live offers.",
+  categoryLabel:"EXPLORE",categoryTitle:"Choose a category",categoryText:"Find exactly what you are looking for.",
+  all:"All",fashion:"Fashion",tech:"Technology",gaming:"Gaming",beauty:"Beauty",home:"Home",sports:"Sports",
+  offersLabel:"DROPDEALS SELECTION",offersTitle:"Explore products",offersText:"Selected products in one place.",
+  sortFeatured:"Featured",sortDiscount:"Biggest discount",sortLow:"Price: low to high",sortHigh:"Price: high to low",
+  results:"Showing",products:"products",demo:"DEMO",priceNote:"Example price",
+  details:"Details",view:"View deal",noResults:"No products found. Try another search or category.",
+  howLabel:"IT'S EASY",howTitle:"How does DropDeals work?",howText:"Just three easy steps.",
+  step1Title:"Find a product",step1Text:"Use search or browse categories to discover an interesting product.",
+  step2Title:"Explore the details",step2Text:"Check the description, price and information about the offer.",
+  step3Title:"Visit the store",step3Text:"When a live deal is available, visit the store and check its purchase terms.",
+  aboutTitle:"Discover great offers more easily.",
+  aboutText:"DropDeals is a platform for discovering interesting products and offers from different online stores. Our goal is to make searching easier and help people compare offers.",
+  point1:"Easy search",point2:"Different categories",point3:"Simple browsing",point4:"Mobile and desktop access",
+  footerText:"Discover interesting offers and shop with more information.",
+  footerExplore:"Explore",footerInfo:"Information",affiliateLink:"Affiliate links",
+  footerDisclaimer:"Independent deal discovery platform.",
+  affiliateText:"Some future links may be affiliate links. We may earn a commission from qualifying purchases at no extra cost to the customer.",
+  modalWarning:"This is a demo product. There is no active affiliate offer yet.",
+  categoryNames:{fashion:"Fashion",tech:"Technology",gaming:"Gaming",beauty:"Beauty",home:"Home",sports:"Sports"}
+ }
+};
+
+let language="bg";
+let activeCategory="all";
+let searchTerm="";
+let sortMode="featured";
+let favorites=[];
+
+try{favorites=JSON.parse(localStorage.getItem("dropdeals-favorites")||"[]")}catch(e){favorites=[]}
+
+const grid=document.getElementById("productGrid");
+const searchInput=document.getElementById("searchInput");
+const sortSelect=document.getElementById("sortSelect");
+
+function money(value){
+ return new Intl.NumberFormat(language==="bg"?"bg-BG":"en-GB",{style:"currency",currency:"EUR"}).format(value);
+}
+
+function renderProducts(){
+ let list=products.filter(p=>{
+  const categoryOK=activeCategory==="all"||p.category===activeCategory;
+  const text=(p.name+" "+p.nameEN+" "+p.description+" "+p.descriptionEN+" "+p.category).toLowerCase();
+  return categoryOK&&text.includes(searchTerm.toLowerCase());
  });
+
+ if(sortMode==="discount")list.sort((a,b)=>b.discount-a.discount);
+ if(sortMode==="priceLow")list.sort((a,b)=>a.price-b.price);
+ if(sortMode==="priceHigh")list.sort((a,b)=>b.price-a.price);
+
+ document.getElementById("resultsCount").textContent=
+  `${translations[language].results} ${list.length} ${translations[language].products}`;
+
+ if(!list.length){
+  grid.innerHTML=`<div class="empty-state">${translations[language].noResults}</div>`;
+  return;
+ }
+
+ grid.innerHTML=list.map(p=>{
+  const name=language==="bg"?p.name:p.nameEN;
+  const desc=language==="bg"?p.description:p.descriptionEN;
+  const category=translations[language].categoryNames[p.category];
+  return `
+   <article class="product-card">
+    <div class="product-image">
+     <img src="${p.image}" alt="${name}" loading="lazy"
+      onerror="this.style.display='none'">
+     <span class="discount-badge">-${p.discount}%</span>
+     <span class="demo-badge">${translations[language].demo}</span>
+     <button class="favorite ${favorites.includes(p.id)?"active":""}"
+      onclick="toggleFavorite(${p.id})" aria-label="Любим продукт">
+      ${favorites.includes(p.id)?"♥":"♡"}
+     </button>
+    </div>
+    <div class="product-info">
+     <div class="product-category">${category}</div>
+     <h3 class="product-title">${name}</h3>
+     <div class="price-row">
+      <span class="current-price">${money(p.price)}</span>
+      <span class="old-price">${money(p.oldPrice)}</span>
+     </div>
+     <div class="price-note">${translations[language].priceNote}</div>
+     <p class="product-description">${desc}</p>
+     <div class="product-bottom">
+      <button class="details-btn" onclick="showDetails(${p.id})">
+       ${translations[language].details}
+      </button>
+      <button class="deal-btn" onclick="showDetails(${p.id})">
+       ${translations[language].view} ↗
+      </button>
+     </div>
+    </div>
+   </article>`;
+ }).join("");
 }
-function filterCategory(cat,btn){
- category=cat;
- document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- filterProducts();
+
+function toggleFavorite(id){
+ if(favorites.includes(id)){
+  favorites=favorites.filter(x=>x!==id);
+ }else{
+  favorites.push(id);
+ }
+ try{localStorage.setItem("dropdeals-favorites",JSON.stringify(favorites))}catch(e){}
+ renderProducts();
 }
+
+function showDetails(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ const t=translations[language];
+ document.getElementById("modalCategory").textContent=t.categoryNames[p.category];
+ document.getElementById("modalTitle").textContent=language==="bg"?p.name:p.nameEN;
+ document.getElementById("modalDescription").textContent=language==="bg"?p.description:p.descriptionEN;
+ document.getElementById("modalPrice").textContent=money(p.price);
+ document.getElementById("modalOldPrice").textContent=
+  (language==="bg"?"Примерна стара цена: ":"Example old price: ")+money(p.oldPrice);
+ document.getElementById("modalWarning").textContent=t.modalWarning;
+ document.getElementById("productModal").classList.add("show");
+}
+
+function closeModal(){
+ document.getElementById("productModal").classList.remove("show");
+}
+
+document.getElementById("modalClose").addEventListener("click",closeModal);
+document.getElementById("productModal").addEventListener("click",e=>{
+ if(e.target.id==="productModal")closeModal();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+document.getElementById("categoryButtons").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-category]");
+ if(!btn)return;
+ activeCategory=btn.dataset.category;
+ document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+});
+
+searchInput.addEventListener("input",()=>{
+ searchTerm=searchInput.value;
+ renderProducts();
+});
+document.getElementById("searchBtn").addEventListener("click",()=>{
+ searchTerm=searchInput.value;
+ renderProducts();
+ document.getElementById("offers").scrollIntoView({behavior:"smooth"});
+});
+sortSelect.addEventListener("change",()=>{
+ sortMode=sortSelect.value;
+ renderProducts();
+});
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+ language=language==="bg"?"en":"bg";
+ document.documentElement.lang=language;
+ document.getElementById("languageBtn").textContent=language==="bg"?"EN":"BG";
+ const t=translations[language];
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(t[key]!==undefined)el.innerHTML=t[key];
+ });
+ searchInput.placeholder=t.searchPlaceholder;
+ sortSelect.querySelectorAll("option").forEach(option=>{
+  const key=option.dataset.i18n;
+  if(t[key])option.textContent=t[key];
+ });
+ renderProducts();
+});
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ document.getElementById("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
+ });
+});
+
+renderProducts();
 </script>
 </body>
 </html>
+
+
